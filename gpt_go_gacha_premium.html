@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPT Go — Langganan 1 Tahun | Dark Luxury Store</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0B0B0D',
+            surface: '#131316',
+            borderDark: '#26262C',
+            gold: {
+              DEFAULT: '#D4AF37',
+              bright: '#f5c842',
+              muted: 'rgba(245, 200, 66, 0.25)',
+            },
+            emeraldAccent: '#10B981',
+            purpleAccent: '#8B5CF6',
+          },
+          boxShadow: {
+            goldGlow: '0 0 28px rgba(245, 200, 66, 0.22)',
+            purpleGlow: '0 0 32px rgba(139, 92, 246, 0.28)',
+            emeraldGlow: '0 0 28px rgba(16, 185, 129, 0.22)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0B0B0D;
+      background-image:
+        radial-gradient(rgba(245, 200, 66, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.12), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.07), transparent 40%);
+      background-size: 28px 28px, 100% 100%, 100% 100%;
+      color: #F4F4F5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Animasi Accordion FAQ */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .faq-item.active .faq-content {
+      max-height: 320px;
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Scrollbar elegan */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0B0D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #26262C;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f5c842;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-gold/30 selection:text-gold-bright">
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden items-center gap-2 rounded-full border border-gold/40 bg-surface/95 px-5 py-3 text-sm font-medium text-gold-bright shadow-goldGlow backdrop-blur-md transition-all"
+  >
+    <svg class="w-4 h-4 text-emeraldAccent shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMessage">Berhasil disalin!</span>
+  </div>
+
+  <!-- Container Utama -->
+  <div class="mx-auto max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
+
+    <!-- 1. HEADER / BRANDING -->
+    <header class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div class="flex items-center gap-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl border border-gold/40 bg-gold/10 text-gold-bright font-extrabold text-sm">
+          GP
+        </div>
+        <div>
+          <span class="block text-xs sm:text-sm font-bold tracking-[0.26em] text-gold-bright uppercase">
+            GACHA PREMIUM
+          </span>
+          <span class="block text-[11px] text-zinc-400">Official Digital Store</span>
+        </div>
+      </div>
+
+      <!-- Status Stok Live -->
+      <div class="inline-flex items-center gap-2 rounded-full border border-emeraldAccent/30 bg-emeraldAccent/10 px-3.5 py-1.5 text-xs font-medium text-emeraldAccent">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emeraldAccent opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emeraldAccent"></span>
+        </span>
+        Sisa stok promo: <strong id="headerStockText">5</strong> slot tersedia
+      </div>
+    </header>
+
+    <!-- 2. HERO / PRODUCT CARD -->
+    <section class="rounded-2xl border border-borderDark bg-surface/95 p-6 sm:p-8 shadow-xl backdrop-blur-sm mb-10">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-6">
+        <!-- Ikon Modern GPT Go dengan Glow Lembut -->
+        <div class="relative flex h-16 w-16 sm:h-20 sm:w-20 shrink-0 items-center justify-center rounded-2xl border border-purpleAccent/40 bg-[#1B1B22] shadow-purpleGlow">
+          <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-purpleAccent/25 via-transparent to-emeraldAccent/20"></div>
+          <svg class="relative w-9 h-9 sm:w-11 sm:h-11" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M12 2L14.8 8.6L22 12L14.8 15.4L12 22L9.2 15.4L2 12L9.2 8.6L12 2Z"
+              fill="url(#gptGoGrad)"
+            />
+            <defs>
+              <linearGradient id="gptGoGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#A78BFA" />
+                <stop offset="0.5" stop-color="#10B981" />
+                <stop offset="1" stop-color="#f5c842" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <!-- Informasi Produk -->
+        <div class="flex-1 space-y-3">
+          <!-- Badges -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-[11px] font-semibold text-gold-bright uppercase tracking-wider">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Aktivasi 1–24 Jam
+            </span>
+            <span class="inline-flex items-center rounded-full bg-gold-bright px-3 py-1 text-[11px] font-bold text-obsidian uppercase tracking-wider">
+              Harga Spesial
+            </span>
+            <span class="inline-flex items-center rounded-full border border-purpleAccent/40 bg-purpleAccent/10 px-3 py-1 text-[11px] font-semibold text-purple-300">
+              Sisa stok promo: <strong id="heroStockText" class="ml-1">5</strong>&nbsp;slot tersedia
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+            GPT Go — Langganan 1 Tahun
+          </h1>
+          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+            Akses penuh fitur GPT Go selama 12 bulan dengan pilihan garansi yang fleksibel dan transparan. Langsung pilih paket dan konfirmasi cepat via WhatsApp.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <span class="text-sm text-zinc-500 line-through decoration-zinc-500/80">
+              Harga normal: Rp75.000/bulan (Rp900.000/tahun)
+            </span>
+            <span class="inline-flex items-center rounded-full border border-emeraldAccent/40 bg-emeraldAccent/10 px-3 py-0.5 text-xs font-semibold text-emeraldAccent">
+              Hemat hingga 91%
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PILIHAN PAKET UTAMA (2 KARTU BERDAMPINGAN) -->
+    <section id="pricing" class="mb-14">
+      <div class="text-center mb-8">
+        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-bright">Pilihan Paket</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Harga Jelas, Transparan & Langsung Proses</h2>
+        <p class="text-sm text-zinc-400 mt-2 max-w-xl mx-auto">
+          Pilih paket yang paling sesuai dengan kebutuhan Anda. Keduanya mendapatkan akses penuh GPT Go selama 1 tahun.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Kartu 1: Paket Promo — Rp75.000 / 1 Tahun -->
+        <div class="relative flex flex-col justify-between rounded-2xl border border-borderDark bg-surface p-6 sm:p-7 transition duration-300 hover:border-gold/60 hover:shadow-goldGlow">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="rounded-full bg-gold/15 border border-gold/40 px-3 py-1 text-xs font-semibold text-gold-bright">
+                Paket Promo
+              </span>
+              <span class="text-xs font-semibold text-emeraldAccent">Hemat hingga 91%</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-white">Paket Promo — 1 Tahun</h3>
+            <p class="text-sm text-zinc-400 mt-1">Garansi 2 Bulan • Cocok untuk yang mencari harga paling hemat.</p>
+
+            <div class="mt-5 mb-6 flex items-baseline gap-2.5">
+              <span class="text-3xl sm:text-4xl font-extrabold text-white">Rp75.000</span>
+              <span class="text-xs sm:text-sm text-zinc-400">/ 1 Tahun</span>
+            </div>
+            <p class="text-xs text-zinc-500 line-through -mt-4 mb-5">Rp900.000 / tahun</p>
+
+            <ul class="space-y-3 text-sm text-zinc-300 border-t border-borderDark pt-5">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-gold-bright shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Akses GPT Go penuh selama <strong class="text-white">1 tahun</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-gold-bright shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Garansi penggantian/bantuan selama <strong class="text-gold-bright">2 bulan</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-gold-bright shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Estimasi aktivasi: <strong class="text-white">1–24 jam</strong> setelah pembayaran dikonfirmasi</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-gold-bright shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                <span>Hemat hingga <strong class="text-emeraldAccent">91%</strong> dari harga normal</span>
+              </li>
+            </ul>
+          </div>
+
+          <button
+            onclick="openCheckout('promo')"
+            class="mt-8 w-full inline-flex items-center justify-center gap-2 rounded-xl border border-gold/70 bg-gold/15 px-5 py-3.5 text-sm font-bold text-gold-bright transition hover:bg-gold-bright hover:text-obsidian active:scale-[0.98]"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 005.8 1.48h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.49-8.42z"/>
+            </svg>
+            Pesan Sekarang via WA
+          </button>
+        </div>
+
+        <!-- Kartu 2: Paket Full Garansi — Rp350.000 / 1 Tahun -->
+        <div class="relative flex flex-col justify-between rounded-2xl border-2 border-emeraldAccent/70 bg-gradient-to-b from-[#161E1C] via-surface to-surface p-6 sm:p-7 shadow-emeraldGlow transition duration-300 hover:border-emeraldAccent">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="rounded-full bg-emeraldAccent px-3 py-1 text-xs font-bold text-obsidian uppercase tracking-wider">
+                  Paling Aman
+                </span>
+                <span class="rounded-full border border-emeraldAccent/40 bg-emeraldAccent/15 px-2.5 py-0.5 text-[10px] font-bold text-emeraldAccent uppercase tracking-wider">
+                  Recommended
+                </span>
+              </div>
+              <span class="text-xs font-semibold text-emeraldAccent">Hemat 61%</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-white">Paket Full Garansi — 1 Tahun</h3>
+            <p class="text-sm text-zinc-400 mt-1">Garansi 1 Tahun Full • Tenang penuh tanpa khawatir kendala.</p>
+
+            <div class="mt-5 mb-6 flex items-baseline gap-2.5">
+              <span class="text-3xl sm:text-4xl font-extrabold text-white">Rp350.000</span>
+              <span class="text-xs sm:text-sm text-zinc-400">/ 1 Tahun</span>
+            </div>
+            <p class="text-xs text-zinc-500 line-through -mt-4 mb-5">Rp900.000 / tahun</p>
+
+            <ul class="space-y-3 text-sm text-zinc-200 border-t border-emeraldAccent/20 pt-5">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-emeraldAccent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Akses GPT Go penuh selama <strong class="text-white">1 tahun</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-emeraldAccent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                <span>Garansi penuh selama <strong class="text-emeraldAccent">12 bulan (1 tahun)</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-emeraldAccent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Prioritas bantuan &amp; penggantian cepat</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-emeraldAccent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Estimasi aktivasi: <strong class="text-white">1–24 jam</strong> setelah pembayaran dikonfirmasi</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-emeraldAccent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                <span>Hemat <strong class="text-emeraldAccent">61%</strong> dari harga normal Rp900.000</span>
+              </li>
+            </ul>
+          </div>
+
+          <button
+            onclick="openCheckout('full')"
+            class="mt-8 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emeraldAccent px-5 py-3.5 text-sm font-bold text-obsidian transition hover:brightness-110 active:scale-[0.98]"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 005.8 1.48h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.49-8.42z"/>
+            </svg>
+            Pesan Sekarang via WA
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION CARA ORDER (3 LANGKAH SINGKAT) -->
+    <section class="mb-14">
+      <div class="text-center mb-8">
+        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-bright">Proses Mudah</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Cara Order</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Langkah 1 -->
+        <div class="rounded-2xl border border-borderDark bg-surface p-5 text-center transition hover:border-gold/40">
+          <div class="mx-auto mb-3.5 flex h-11 w-11 items-center justify-center rounded-xl border border-gold/40 bg-gold/10 text-base font-extrabold text-gold-bright">
+            1
+          </div>
+          <h3 class="text-base font-bold text-white">Pilih Paket</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">
+            Pilih Paket Promo (Rp75.000) atau Paket Full Garansi (Rp350.000) lalu klik tombol pesan.
+          </p>
+        </div>
+
+        <!-- Langkah 2 -->
+        <div class="rounded-2xl border border-borderDark bg-surface p-5 text-center transition hover:border-purpleAccent/40">
+          <div class="mx-auto mb-3.5 flex h-11 w-11 items-center justify-center rounded-xl border border-purpleAccent/40 bg-purpleAccent/10 text-base font-extrabold text-purple-300">
+            2
+          </div>
+          <h3 class="text-base font-bold text-white">Konfirmasi via WhatsApp</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">
+            Isi nama dan nomor WA pada formulir checkout, lalu kirim pesan pesanan otomatis ke admin.
+          </p>
+        </div>
+
+        <!-- Langkah 3 -->
+        <div class="rounded-2xl border border-borderDark bg-surface p-5 text-center transition hover:border-emeraldAccent/40">
+          <div class="mx-auto mb-3.5 flex h-11 w-11 items-center justify-center rounded-xl border border-emeraldAccent/40 bg-emeraldAccent/10 text-base font-extrabold text-emeraldAccent">
+            3
+          </div>
+          <h3 class="text-base font-bold text-white">Pembayaran &amp; Aktivasi 1–24 Jam</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">
+            Selesaikan pembayaran sesuai instruksi admin dan akun GPT Go aktif dalam 1–24 jam.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ ACCORDION -->
+    <section class="mb-12">
+      <div class="text-center mb-6">
+        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-bright">Tanya Jawab</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">Pertanyaan yang Sering Diajukan</h2>
+      </div>
+
+      <div class="space-y-3">
+        <!-- FAQ 1 -->
+        <div class="faq-item rounded-xl border border-borderDark bg-surface overflow-hidden">
+          <button
+            onclick="toggleFaq(this)"
+            class="flex w-full items-center justify-between px-5 py-4 text-left text-sm sm:text-base font-medium text-white hover:text-gold-bright transition"
+          >
+            <span>Apa itu GPT Go?</span>
+            <svg class="faq-icon w-5 h-5 text-zinc-400 transition-transform duration-300 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-content px-5 text-sm text-zinc-400 leading-relaxed">
+            <p class="pb-4">
+              GPT Go adalah layanan langganan AI premium yang memudahkan aktivitas kerja, belajar, menulis, riset, dan produktivitas harian Anda dengan akses penuh selama 1 tahun (12 bulan).
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item rounded-xl border border-borderDark bg-surface overflow-hidden">
+          <button
+            onclick="toggleFaq(this)"
+            class="flex w-full items-center justify-between px-5 py-4 text-left text-sm sm:text-base font-medium text-white hover:text-gold-bright transition"
+          >
+            <span>Apa perbedaan garansi 2 bulan dan 1 tahun full?</span>
+            <svg class="faq-icon w-5 h-5 text-zinc-400 transition-transform duration-300 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-content px-5 text-sm text-zinc-400 leading-relaxed">
+            <p class="pb-4">
+              Kedua paket memberikan masa aktif 1 tahun. Pada <strong class="text-white">Paket Promo (Rp75.000)</strong>, jaminan penggantian/bantuan berlaku selama <strong class="text-gold-bright">2 bulan</strong> pertama. Pada <strong class="text-emeraldAccent">Paket Full Garansi (Rp350.000)</strong>, Anda mendapatkan perlindungan penuh selama <strong class="text-emeraldAccent">12 bulan (1 tahun)</strong> beserta prioritas bantuan dan penggantian cepat.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item rounded-xl border border-borderDark bg-surface overflow-hidden">
+          <button
+            onclick="toggleFaq(this)"
+            class="flex w-full items-center justify-between px-5 py-4 text-left text-sm sm:text-base font-medium text-white hover:text-gold-bright transition"
+          >
+            <span>Berapa lama proses aktivasi 1–24 jam?</span>
+            <svg class="faq-icon w-5 h-5 text-zinc-400 transition-transform duration-300 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-content px-5 text-sm text-zinc-400 leading-relaxed">
+            <p class="pb-4">
+              Setelah pembayaran dikonfirmasi, pesanan Anda langsung masuk antrean aktivasi dengan estimasi waktu <strong class="text-gold-bright">1–24 jam</strong>. Admin akan segera mengirimkan informasi akun atau konfirmasi aktivasi melalui WhatsApp.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item rounded-xl border border-borderDark bg-surface overflow-hidden">
+          <button
+            onclick="toggleFaq(this)"
+            class="flex w-full items-center justify-between px-5 py-4 text-left text-sm sm:text-base font-medium text-white hover:text-gold-bright transition"
+          >
+            <span>Bagaimana cara klaim garansi?</span>
+            <svg class="faq-icon w-5 h-5 text-zinc-400 transition-transform duration-300 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-content px-5 text-sm text-zinc-400 leading-relaxed">
+            <p class="pb-4">
+              Hubungi admin melalui WhatsApp dengan menyertakan bukti transaksi dan tangkapan layar (screenshot) kendala selama masih dalam masa garansi paket yang Anda pilih. Tim kami akan segera membantu proses perbaikan atau penggantian.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FOOTER RINGKAS -->
+    <footer class="border-t border-borderDark pt-6 pb-8 text-center text-xs text-zinc-500">
+      <p class="tracking-[0.2em] text-gold-bright font-semibold mb-1">GACHA PREMIUM</p>
+      <p>© 2026 Layanan Langganan GPT Go. Semua hak dilindungi.</p>
+    </footer>
+  </div>
+
+  <!-- MODAL CHECKOUT LANGSUNG KE WHATSAPP -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-2xl border border-borderDark bg-surface p-6 sm:p-7 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <button
+        onclick="closeCheckout()"
+        class="absolute top-4 right-4 rounded-full p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white transition"
+        aria-label="Tutup"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="mb-5">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-bright">Checkout Pesanan</span>
+        <h3 class="text-xl font-bold text-white mt-1">Konfirmasi Langsung ke WhatsApp</h3>
+      </div>
+
+      <!-- Ringkasan Paket Dipilih -->
+      <div class="mb-5 rounded-xl border border-gold/35 bg-gold/5 p-4 space-y-2.5">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-zinc-400">Paket Dipilih</p>
+            <p id="summaryPackageName" class="text-sm sm:text-base font-bold text-white mt-0.5">
+              Paket Promo — 1 Tahun
+            </p>
+            <p id="summaryWarranty" class="text-xs text-gold-bright mt-0.5">
+              Garansi 2 Bulan
+            </p>
+          </div>
+          <div class="text-right shrink-0">
+            <p class="text-[11px] uppercase tracking-wider text-zinc-400">Total Bayar</p>
+            <p id="summaryPrice" class="text-lg sm:text-xl font-extrabold text-gold-bright mt-0.5">
+              Rp75.000
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 border-t border-gold/20 pt-2.5 text-[11px] text-zinc-300">
+          <svg class="w-3.5 h-3.5 text-gold-bright shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Estimasi aktivasi: <strong class="text-gold-bright">1–24 jam</strong> setelah pembayaran dikonfirmasi.</span>
+        </div>
+      </div>
+
+      <form id="checkoutForm" onsubmit="submitWhatsAppOrder(event)" class="space-y-4">
+        <!-- Ganti / Upgrade Paket Langsung di Dalam Modal -->
+        <div>
+          <label class="block text-xs font-medium text-zinc-300 mb-1.5" for="packageSelect">
+            Pilihan Paket (Bisa ganti / upgrade)
+          </label>
+          <select
+            id="packageSelect"
+            onchange="onPackageSelectChange()"
+            class="w-full rounded-xl border border-borderDark bg-obsidian px-4 py-3 text-sm text-white focus:border-gold-bright focus:outline-none focus:ring-1 focus:ring-gold-bright"
+          >
+            <option value="promo">Paket Promo — Rp75.000 / 1 Tahun (Garansi 2 Bulan)</option>
+            <option value="full">Paket Full Garansi — Rp350.000 / 1 Tahun (Garansi 1 Tahun Full)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-zinc-300 mb-1.5" for="custName">
+            Nama Lengkap <span class="text-red-400">*</span>
+          </label>
+          <input
+            id="custName"
+            type="text"
+            required
+            placeholder="Contoh: Budi Santoso"
+            class="w-full rounded-xl border border-borderDark bg-obsidian px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-gold-bright focus:outline-none focus:ring-1 focus:ring-gold-bright"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-zinc-300 mb-1.5" for="custWa">
+            No. WhatsApp Aktif <span class="text-red-400">*</span>
+          </label>
+          <input
+            id="custWa"
+            type="tel"
+            required
+            placeholder="Contoh: 081234567890"
+            class="w-full rounded-xl border border-borderDark bg-obsidian px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-gold-bright focus:outline-none focus:ring-1 focus:ring-gold-bright"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-zinc-300 mb-1.5" for="custEmail">
+            Catatan / Email Akun <span class="text-zinc-500">(Opsional)</span>
+          </label>
+          <input
+            id="custEmail"
+            type="text"
+            placeholder="Contoh: budi@gmail.com atau catatan tambahan"
+            class="w-full rounded-xl border border-borderDark bg-obsidian px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-gold-bright focus:outline-none focus:ring-1 focus:ring-gold-bright"
+          />
+        </div>
+
+        <div class="pt-2 space-y-2.5">
+          <button
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emeraldAccent px-5 py-3.5 text-sm font-bold text-obsidian transition hover:brightness-110 active:scale-[0.98]"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 005.8 1.48h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.49-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.72.97.99-3.63-.24-.37a9.86 9.86 0 01-1.51-5.24c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.44 9.86-9.89 9.86zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            Kirim Pesanan ke WhatsApp
+          </button>
+
+          <button
+            type="button"
+            onclick="copyOrderDetails()"
+            class="w-full rounded-xl border border-borderDark bg-obsidian px-5 py-3 text-xs sm:text-sm font-medium text-zinc-300 transition hover:border-gold/50 hover:text-gold-bright"
+          >
+            Salin Pesan Pesanan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // KONFIGURASI NOMOR WHATSAPP ADMIN
+    // Ganti nomor di bawah dengan nomor WhatsApp Anda (format 62...)
+    // =========================================================
+    const ADMIN_WHATSAPP = "6281234567890";
+
+    // Konfigurasi paket
+    const PACKAGES = {
+      promo: {
+        name: "Paket Promo — 1 Tahun",
+        price: 75000,
+        warranty: "Garansi 2 Bulan",
+      },
+      full: {
+        name: "Paket Full Garansi — 1 Tahun",
+        price: 350000,
+        warranty: "Garansi 1 Tahun Full (12 Bulan)",
+      },
+    };
+
+    let selectedKey = "promo";
+
+    // =========================================================
+    // MODAL CHECKOUT & INTEGRASI WHATSAPP
+    // =========================================================
+    function openCheckout(packageKey) {
+      selectedKey = PACKAGES[packageKey] ? packageKey : "promo";
+      document.getElementById("packageSelect").value = selectedKey;
+      updateCheckoutSummary();
+
+      const modal = document.getElementById("checkoutModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeCheckout() {
+      const modal = document.getElementById("checkoutModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function onPackageSelectChange() {
+      selectedKey = document.getElementById("packageSelect").value;
+      updateCheckoutSummary();
+    }
+
+    function updateCheckoutSummary() {
+      const pkg = PACKAGES[selectedKey];
+      document.getElementById("summaryPackageName").textContent = pkg.name;
+      document.getElementById("summaryWarranty").textContent = pkg.warranty;
+      document.getElementById("summaryPrice").textContent = formatRupiah(pkg.price);
+    }
+
+    function buildOrderMessage() {
+      const pkg = PACKAGES[selectedKey];
+      const name = document.getElementById("custName").value.trim() || "-";
+      const wa = document.getElementById("custWa").value.trim() || "-";
+      const note = document.getElementById("custEmail").value.trim();
+
+      let message =
+        `Halo Admin, saya ingin memesan *GPT Go — Langganan 1 Tahun*:\n\n` +
+        `• *Nama*: ${name}\n` +
+        `• *No. WA*: ${wa}\n` +
+        `• *Paket*: ${pkg.name}\n` +
+        `• *Harga*: ${formatRupiah(pkg.price)}\n` +
+        `• *Garansi*: ${pkg.warranty}\n` +
+        `• *Estimasi Aktivasi*: 1–24 Jam setelah pembayaran dikonfirmasi\n`;
+
+      if (note) {
+        message += `• *Catatan/Email*: ${note}\n`;
+      }
+
+      message += `\nMohon info pembayaran & proses aktivasinya. Terima kasih!`;
+      return message;
+    }
+
+    function submitWhatsAppOrder(e) {
+      e.preventDefault();
+      const text = encodeURIComponent(buildOrderMessage());
+      const url = `https://wa.me/${ADMIN_WHATSAPP}?text=${text}`;
+      window.open(url, "_blank");
+      showToast("Membuka WhatsApp untuk mengirim pesanan...");
+    }
+
+    function copyOrderDetails() {
+      const text = buildOrderMessage().replace(/\*/g, "");
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Pesan pesanan berhasil disalin!");
+      } catch (err) {
+        showToast("Gagal menyalin pesan pesanan.");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Tutup modal saat klik area backdrop gelap
+    document.getElementById("checkoutModal").addEventListener("click", function (e) {
+      if (e.target === this) {
+        closeCheckout();
+      }
+    });
+
+    // =========================================================
+    // FAQ ACCORDION & UTILITAS
+    // =========================================================
+    function toggleFaq(btn) {
+      const item = btn.closest(".faq-item");
+      const isActive = item.classList.contains("active");
+      document.querySelectorAll(".faq-item").forEach((el) => el.classList.remove("active"));
+      if (!isActive) item.classList.add("active");
+    }
+
+    function formatRupiah(num) {
+      return "Rp" + Number(num).toLocaleString("id-ID");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMessage").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
